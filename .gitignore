@@ -1,0 +1,6 @@
+push-update.ps1
+setup-github.ps1
+Redruth Property Files/
+property-images/
+*.pdf
+*.PDF
