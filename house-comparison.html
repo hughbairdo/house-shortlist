@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hugh & Kelly — House Comparison</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; color: #1a1a1a; }
+
+  header { background: #1a3a2a; color: white; padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.3px; }
+  header p { font-size: 0.8rem; opacity: 0.6; margin-top: 2px; }
+  .last-updated { font-size: 0.75rem; opacity: 0.5; }
+
+  .container { max-width: 1300px; margin: 0 auto; padding: 28px 24px; }
+
+  /* Summary bar */
+  .summary { display: flex; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+  .summary-card { background: white; border-radius: 10px; padding: 14px 20px; flex: 1; min-width: 160px; border: 1px solid #e8e6e0; }
+  .summary-card .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: #888; margin-bottom: 4px; }
+  .summary-card .value { font-size: 1.3rem; font-weight: 700; color: #1a3a2a; }
+  .summary-card .sub { font-size: 0.72rem; color: #999; margin-top: 2px; }
+
+  /* Property grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; margin-bottom: 36px; }
+
+  .card { background: white; border-radius: 12px; border: 1px solid #e8e6e0; overflow: hidden; transition: box-shadow 0.2s; }
+  .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .card.cashmere { border-top: 3px solid #1a9e5e; }
+  .card.no-cashmere { border-top: 3px solid #e0e0e0; }
+
+  .card-photo { width: 100%; height: 180px; object-fit: cover; display: block; }
+
+  .card-header { padding: 18px 20px 14px; border-bottom: 1px solid #f0ede8; }
+  .card-header .suburb { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.8px; color: #888; margin-bottom: 4px; }
+  .card-header h2 { font-size: 1rem; font-weight: 700; color: #1a1a1a; line-height: 1.3; }
+  .card-header .sale-method { margin-top: 8px; display: inline-block; font-size: 0.72rem; padding: 3px 9px; border-radius: 20px; font-weight: 600; }
+  .deadline { background: #fff3e0; color: #e65100; }
+  .auction { background: #e8f5e9; color: #1a7a40; }
+
+  .badges { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .badge { font-size: 0.68rem; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+  .badge-cashmere { background: #d4f0e2; color: #0d6e3e; }
+  .badge-no-cashmere { background: #f0f0f0; color: #888; }
+
+  .stats { padding: 16px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-bottom: 1px solid #f0ede8; }
+  .stat { }
+  .stat .stat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px; color: #aaa; margin-bottom: 2px; }
+  .stat .stat-value { font-size: 0.95rem; font-weight: 700; color: #1a1a1a; }
+  .stat .stat-value.highlight { color: #1a3a2a; }
+  .stat .stat-value.muted { color: #999; font-weight: 500; font-size: 0.85rem; }
+
+  .stat-full { grid-column: 1 / -1; }
+
+  .schools { padding: 14px 20px; border-bottom: 1px solid #f0ede8; }
+  .schools h4 { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px; color: #aaa; margin-bottom: 8px; }
+  .school-item { font-size: 0.75rem; color: #555; margin-bottom: 3px; display: flex; gap: 6px; }
+  .school-item .in-zone { color: #1a7a40; font-weight: 600; }
+  .school-item .out-zone { color: #aaa; }
+
+  .card-footer { padding: 14px 20px; display: flex; gap: 10px; align-items: center; }
+  .tm-link { font-size: 0.75rem; color: #1a6ecf; text-decoration: none; font-weight: 600; }
+  .tm-link:hover { text-decoration: underline; }
+
+  .notes-area { flex: 1; }
+  .notes-area textarea { width: 100%; font-size: 0.75rem; border: 1px solid #e0ddd8; border-radius: 6px; padding: 6px 8px; resize: none; font-family: inherit; color: #444; background: #fafaf8; min-height: 46px; }
+  .notes-area textarea:focus { outline: none; border-color: #1a3a2a; }
+  .notes-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.5px; color: #bbb; margin-bottom: 3px; }
+
+  /* Comparison table */
+  .section-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.8px; color: #888; margin-bottom: 14px; font-weight: 600; }
+
+  .compare-table { background: white; border-radius: 12px; border: 1px solid #e8e6e0; overflow: hidden; width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+  .compare-table th { background: #f8f7f4; padding: 12px 16px; text-align: left; font-size: 0.72rem; font-weight: 600; color: #666; border-bottom: 1px solid #ebe8e2; }
+  .compare-table th:first-child { width: 160px; }
+  .compare-table td { padding: 11px 16px; font-size: 0.82rem; border-bottom: 1px solid #f2f0ec; vertical-align: top; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: #fcfaf8; }
+  .compare-table .row-label { font-weight: 600; color: #555; font-size: 0.75rem; }
+  .compare-table .best { color: #1a7a40; font-weight: 700; }
+  .compare-table .worst { color: #c0392b; }
+  .compare-table .check { color: #1a7a40; font-weight: 700; }
+  .compare-table .cross { color: #ccc; }
+  .compare-table thead th { font-size: 0.78rem; color: #1a1a1a; font-weight: 700; }
+
+  .footer { text-align: center; padding: 24px; font-size: 0.72rem; color: #bbb; }
+  .footer a { color: #bbb; }
+
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🏡 Hugh & Kelly — House Shortlist</h1>
+    <p>Christchurch property comparison · Updated May 2026</p>
+  </div>
+  <div class="last-updated">8 properties</div>
+</header>
+
+<div class="container">
+
+  <!-- Summary bar -->
+  <div class="summary">
+    <div class="summary-card">
+      <div class="label">Properties</div>
+      <div class="value">8</div>
+      <div class="sub">on watchlist</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">CV Range</div>
+      <div class="value">$690k–$945k</div>
+      <div class="sub">Capital value</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">Largest Section</div>
+      <div class="value">1,342m²</div>
+      <div class="sub">76 Huntsbury Ave</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">Cashmere Zone</div>
+      <div class="value">6 of 8</div>
+      <div class="sub">in zone</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">Deadlines Soon</div>
+      <div class="value">3</div>
+      <div class="sub">by 28 May</div>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <p class="section-title">Property cards</p>
+  <div class="grid">
+
+    <!-- Property 1: 64 Rahera -->
+    <div class="card no-cashmere">
+      <img class="card-photo" src="https://trademe.tmcdn.co.nz/photoserver/full/2305722017.jpg" alt="64 Rahera Street" onerror="this.style.display='none'">
+      <div class="card-header">
+        <div class="suburb">Spreydon</div>
+        <h2>64 Rahera Street</h2>
+        <div class="badges">
+          <span class="sale-method deadline">Deadline 27 May</span>
+          <span class="badge badge-no-cashmere">✗ Cashmere zone</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">CV</div>
+          <div class="stat-value">$790,000</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Beds / Baths</div>
+          <div class="stat-value">3 bed · 2 bath</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">House size</div>
+          <div class="stat-value highlight">134 m²</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Land size</div>
+          <div class="stat-value">607 m²</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Parking</div>
+          <div class="stat-value">2-car garage + carport</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">To hospital (est.)</div>
+          <div class="stat-value">~3.5 km</div>
+        </div>
+        <div class="stat stat-full">
+          <div class="stat-label">Notes from listing</div>
+          <div class="stat-value muted">Renovated, dual living, landscaped grounds, studio, heat pump + wood burner + DVS</div>
+        </div>
+      </div>
+      <div class="schools">
+        <h4>Schools (secondary)</h4>
+        <div class="school-item"><span class="out-zone">✗</span> Cashmere High (out of zone, 1.4km)</div>
+        <div class="school-item"><span class="in-zone">✓</span> Hillmorton High (in zone, 1.6km)</div>
+        <div class="school-item"><span class="in-zone">✓</span> Hagley College (in zone, 2.2km)</div>
+      </div>
+      <div class="card-footer">
+        <div class="notes-area">
+          <div class="notes-label">Your notes</div>
+          <textarea placeholder="Add notes…" oninput="saveNote('rahera', this.value)" id="note-rahera"></textarea>
+        </div>
+      </div>
+      <div style="padding: 0 20px 14px;">
+        <a class="tm-link" href="https://www.trademe.co.nz/a/property/residential/sale/canterbury/christchurch-city/spreydon/listing/5930689064" target="_blank">↗ View on TradeMe</a>
+      </div>
+    </div>
+
+    <!-- Property 2: 93 Cobham -->
+    <div class="card no-cashmere">
+      <img class="card-photo" src="https://trademe.tmcdn.co.nz/photoserver/full/2306286185.jpg" alt="93 Cobham Street" onerror="this.style.display='none'">
+      <div class="card-header">
+        <div class="suburb">Spreydon</div>
+        <h2>93 Cobham Street</h2>
+        <div class="badges">
+          <span class="sale-method deadline">Deadline 28 May</span>
+          <span class="badge badge-no-cashmere">✗ Cashmere zone</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">CV</div>
+          <div class="stat-value">$780,000</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Beds / Baths</div>
+          <div class="stat-value">3 bed · 2 bath</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">House size</div>
+          <div class="stat-value muted">Not listed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Land size</div>
+          <div class="stat-value">617 m²</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Parking</div>
+          <div class="stat-value">Double garage</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">To hospital (est.)</div>
+          <div class="stat-value">~3.5 km</div>
+        </div>
+        <div class="stat stat-full">
+          <div class="stat-label">Notes from listing</div>
+          <div class="stat-value muted">"Larger than normal floor area", 2 living areas, north-facing deck, 2 heat pumps, double glazing, well insulated</div>
+        </div>
+      </div>
+      <div class="schools">
+        <h4>Schools (secondary)</h4>
+        <div class="school-item"><span class="out-zone">✗</span> Cashmere High (out of zone, 1.5km)</div>
+        <div class="school-item"><span class="in-zone">✓</span> Hillmorton High (in zone, 1.5km)</div>
+        <div class="school-item"><span class="in-zone">✓</span> Hagley College (in zone, 2.1km)</div>
+      </div>
+      <div class="card-footer">
+        <div class="notes-area">
+          <div class="notes-label">Your notes</div>
+          <textarea placeholder="Add notes…" oninput="saveNote('cobham', this.value)" id="note-cobham"></textarea>
+        </div>
+      </div>
+      <div style="padding: 0 20px 14px;">
+        <a class="tm-link" href="https://www.trademe.co.nz/a/property/residential/sale/canterbury/christchurch-city/spreydon/listing/5935860238" target="_blank">↗ View on TradeMe</a>
+      </div>
+    </div>
+
+    <!-- Property 3: 61 Redruth -->
+    <div class="card cashmere">
+      <img class="card-photo" src="https://trademe.tmcdn.co.nz/photoserver/full/2306879661.jpg" alt="61 Redruth Avenue" onerror="this.style.display='none'">
+      <div class="card-header">
+        <div class="suburb">Spreydon</div>
+        <h2>61 Redruth Avenue</h2>
+        <div class="badges">
+          <span class="sale-method auction">Auction 11 Jun</span>
+          <span class="badge badge-cashmere">✓ Cashmere zone</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">CV</div>
+          <div class="stat-value">$690,000</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Beds / Baths</div>
+          <div class="stat-value">3 bed · 1 bath</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">House size</div>
+          <div class="stat-value muted">Not listed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Land size</div>
+          <div class="stat-value highlight">657 m²</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Parking</div>
+          <div class="stat-value">Single garage</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">To hospital (est.)</div>
+          <div class="stat-value">~3 km</div>
+        </div>
+        <div class="stat stat-full">
+          <div class="stat-label">Notes from listing</div>
+          <div class="stat-value muted">Character bungalow, timber floors, high ceilings, modernised kitchen, solar hot water, deck, greenhouse, 2 toilets</div>
+        </div>
+      </div>
+      <div class="schools">
+        <h4>Schools (secondary)</h4>
+        <div class="school-item"><span class="in-zone">✓</span> Cashmere High (in zone, 1.8km)</div>
+        <div class="school-item"><span class="in-zone">✓</span> Hagley College (in zone, 1.3km)</div>
+      </div>
+      <div class="card-footer">
+        <div class="notes-area">
+          <div class="notes-label">Your notes</div>
+          <textarea placeholder="Add notes…" oninput="saveNote('redruth', this.value)" id="note-redruth"></textarea>
+        </div>
+      </div>
+      <div style="padding: 0 20px 14px;">
+        <a class="tm-link" href="https://www.trademe.co.nz/a/property/residential/sale/canterbury/christchurch-city/spreydon/listing/5940850426" target="_blank">↗ View on TradeMe</a>
+      </div>
+    </div>
+
+    <!-- Property 4: 24A Riverview -->
+    <div class="card cashmere">
+      <img class="card-photo" src="https://trademe.tmcdn.co.nz/photoserver/full/2306086103.jpg" alt="24A Riverview Street" onerror="this.style.display='none'">
+      <div class="card-header">
+        <div class="suburb">Beckenham</div>
+        <h2>24A Riverview Street</h2>
+        <div class="badges">
+          <span class="sale-method auction">Auction 4 Jun</span>
+          <span class="badge badge-cashmere">✓ Cashmere zone</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">CV</div>
+          <div class="stat-value">$720,000</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Beds / Baths</div>
+          <div class="stat-value">3 bed · 2 bath</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">House size</div>
+          <div class="stat-value">100 m²</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Land size</div>
+          <div class="stat-value muted">Cross-lease (24A)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Parking</div>
+          <div class="stat-value">1 garage + 2 off-street</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">To hospital (est.)</div>
+          <div class="stat-value">~4.5 km</div>
+        </div>
+        <div class="stat stat-full">
+          <div class="stat-label">Notes from listing</div>
+          <div class="stat-value muted">Freshly renovated, new carpet, sunny outdoor living area. Note: "24A" suggests cross-lease title — confirm land arrangements</div>
+        </div>
+      </div>
+      <div class="schools">
+        <h4>Schools (secondary)</h4>
+        <div class="school-item"><span class="in-zone">✓</span> Cashmere High (in zone, 1.4km)</div>
+        <div class="school-item"><span class="in-zone">✓</span> Hagley College (in zone, 3.7km)</div>
+      </div>
+      <div class="card-footer">
+        <div class="notes-area">
+          <div class="notes-label">Your notes</div>
+          <textarea placeholder="Add notes…" oninput="saveNote('riverview', this.value)" id="note-riverview"></textarea>
+        </div>
+      </div>
+      <div style="padding: 0 20px 14px;">
+        <a class="tm-link" href="https://www.trademe.co.nz/a/property/residential/sale/canterbury/christchurch-city/beckenham/listing/5934230346" target="_blank">↗ View on TradeMe</a>
+      </div>
+    </div>
+
+    <!-- Property 6: 24 Birdwood -->
+    <div class="card cashmere">
+      <img class="card-photo" src="https://trademe.tmcdn.co.nz/photoserver/full/2303189964.jpg" alt="24 Birdwood Avenue" onerror="this.style.display='none'">
+      <div class="card-header">
+        <div class="suburb">Beckenham</div>
+        <h2>24 Birdwood Avenue</h2>
+        <div class="badges">
+          <span class="sale-method deadline">Offers 27 May · $875k</span>
+          <span class="badge badge-cashmere">✓ Cashmere zone</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Asking price</div>
+          <div class="stat-value" style="color:#c0392b;">$875,000</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">CV</div>
+          <div class="stat-value muted">Not listed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Beds / Baths</div>
+          <div class="stat-value">3 bed · 1 bath</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">House size</div>
+          <div class="stat-value muted">Not listed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Land size</div>
+          <div class="stat-value">545 m²</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Parking</div>
+          <div class="stat-value">Single garage</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">To hospital (est.)</div>
+          <div class="stat-value">~4.5 km</div>
+        </div>
+        <div class="stat stat-full">
+          <div class="stat-label">Notes from listing</div>
+          <div class="stat-value muted">Character home, polished timber floors, leadlights, bay windows, fireplace, modern kitchen & bathroom. Former rental. "Entry-level opportunity to add value"</div>
+        </div>
+      </div>
+      <div class="schools">
+        <h4>Schools (secondary)</h4>
+        <div class="school-item"><span class="in-zone">✓</span> Cashmere High (in zone, 1.6km)</div>
+        <div class="school-item"><span class="in-zone">✓</span> Hagley College (in zone, 3.9km)</div>
+      </div>
+      <div class="card-footer">
+        <div class="notes-area">
+          <div class="notes-label">Your notes</div>
+          <textarea placeholder="Add notes…" oninput="saveNote('birdwood', this.value)" id="note-birdwood"></textarea>
+        </div>
+      </div>
+      <div style="padding: 0 20px 14px;">
+        <a class="tm-link" href="https://www.trademe.co.nz/a/property/residential/sale/canterbury/christchurch-city/beckenham/listing/5908971768" target="_blank">↗ View on TradeMe</a>
+      </div>
+    </div>
+
+    <!-- Property 8: 76 Huntsbury Ave -->
+    <div class="card cashmere">
+      <img class="card-photo" src="https://trademe.tmcdn.co.nz/photoserver/full/2282092168.jpg" alt="76 Huntsbury Avenue" onerror="this.style.display='none'">
+      <div class="card-header">
+        <div class="suburb">Huntsbury</div>
+        <h2>76 Huntsbury Avenue</h2>
+        <div class="badges">
+          <span class="sale-method" style="background:#f3e8ff;color:#6b21a8;display:inline-block;font-size:0.72rem;padding:3px 9px;border-radius:20px;font-weight:600;">Asking $975k</span>
+          <span class="badge badge-cashmere">✓ Cashmere zone</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">CV</div>
+          <div class="stat-value">$945,000</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Beds / Baths</div>
+          <div class="stat-value">3 bed · 2 bath</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">House size</div>
+          <div class="stat-value">170 m²</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Land size</div>
+          <div class="stat-value highlight">1,342 m² ↑ largest</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Parking</div>
+          <div class="stat-value">1 garage + 2 off-street</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">To hospital (est.)</div>
+          <div class="stat-value">~7 km</div>
+        </div>
+        <div class="stat stat-full">
+          <div class="stat-label">Notes from listing</div>
+          <div class="stat-value muted">Elevated Port Hills position with full city views, private & tranquil, main bedroom with ensuite, large deck. Listed 119 days — 905 watchlisters, 34k views.</div>
+        </div>
+      </div>
+      <div class="schools">
+        <h4>Schools (secondary)</h4>
+        <div class="school-item"><span class="in-zone">✓</span> Cashmere High (in zone — per listing)</div>
+      </div>
+      <div class="card-footer">
+        <div class="notes-area">
+          <div class="notes-label">Your notes</div>
+          <textarea placeholder="Add notes…" oninput="saveNote('huntsbury', this.value)" id="note-huntsbury"></textarea>
+        </div>
+      </div>
+      <div style="padding: 0 20px 14px;">
+        <a class="tm-link" href="https://www.trademe.co.nz/a/property/residential/sale/canterbury/christchurch-city/huntsbury/listing/5745652052" target="_blank">↗ View on TradeMe</a>
+      </div>
+    </div>
+
+    <!-- Property 7: 2/122 Tennyson -->
+    <div class="card cashmere">
+      <img class="card-photo" src="https://trademe.tmcdn.co.nz/photoserver/full/2307111988.jpg" alt="2/122 Tennyson Street" onerror="this.style.display='none'">
+      <div class="card-header">
+        <div class="suburb">Beckenham</div>
+        <h2>2/122 Tennyson Street</h2>
+        <div class="badges">
+          <span class="sale-method auction">Auction 11 Jun</span>
+          <span class="badge badge-cashmere">✓ Cashmere zone</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">CV</div>
+          <div class="stat-value">$810,000</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Beds / Baths</div>
+          <div class="stat-value">3 bed · 2 bath</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">House size</div>
+          <div class="stat-value highlight">180 m² ↑ largest</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Land size</div>
+          <div class="stat-value muted">Not listed (2/ addr)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Parking</div>
+          <div class="stat-value">Double internal garage</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">To hospital (est.)</div>
+          <div class="stat-value">~4.5 km</div>
+        </div>
+        <div class="stat stat-full">
+          <div class="stat-label">Notes from listing</div>
+          <div class="stat-value muted">Standalone on Beckenham Loop, north-facing, updated kitchen, sunny deck, upstairs balcony, stylish updated bathrooms, heat pump. Listed as standalone despite 2/ address.</div>
+        </div>
+      </div>
+      <div class="schools">
+        <h4>Schools (secondary)</h4>
+        <div class="school-item"><span class="in-zone">✓</span> Cashmere High (in zone, 1.8km)</div>
+        <div class="school-item"><span class="in-zone">✓</span> Hagley College (in zone, 3km)</div>
+      </div>
+      <div class="card-footer">
+        <div class="notes-area">
+          <div class="notes-label">Your notes</div>
+          <textarea placeholder="Add notes…" oninput="saveNote('tennyson', this.value)" id="note-tennyson"></textarea>
+        </div>
+      </div>
+      <div style="padding: 0 20px 14px;">
+        <a class="tm-link" href="https://www.trademe.co.nz/a/property/residential/sale/canterbury/christchurch-city/beckenham/listing/5942839514" target="_blank">↗ View on TradeMe</a>
+      </div>
+    </div>
+
+    <!-- Property 5: 13 Spring Grove -->
+    <div class="card cashmere">
+      <img class="card-photo" src="https://trademe.tmcdn.co.nz/photoserver/full/2304804128.jpg" alt="13 Spring Grove Street" onerror="this.style.display='none'">
+      <div class="card-header">
+        <div class="suburb">Spreydon</div>
+        <h2>13 Spring Grove Street</h2>
+        <div class="badges">
+          <span class="sale-method auction">Auction 28 May</span>
+          <span class="badge badge-cashmere">✓ Cashmere zone</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">CV</div>
+          <div class="stat-value">$790,000</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Beds / Baths</div>
+          <div class="stat-value">3 bed · 1 bath</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">House size</div>
+          <div class="stat-value">125 m²</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Land size</div>
+          <div class="stat-value">622 m²</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Parking</div>
+          <div class="stat-value">Double garage + 3 off-street</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">To hospital (est.)</div>
+          <div class="stat-value">~3 km</div>
+        </div>
+        <div class="stat stat-full">
+          <div class="stat-label">Notes from listing</div>
+          <div class="stat-value muted">Character home, granite benchtops, attached studio, fully fenced, auto gate, fruit trees, walk-in pantry, double glazing</div>
+        </div>
+      </div>
+      <div class="schools">
+        <h4>Schools (secondary)</h4>
+        <div class="school-item"><span class="in-zone">✓</span> Cashmere High (in zone, 1.4km)</div>
+        <div class="school-item"><span class="in-zone">✓</span> Hagley College (in zone, 1.6km)</div>
+      </div>
+      <div class="card-footer">
+        <div class="notes-area">
+          <div class="notes-label">Your notes</div>
+          <textarea placeholder="Add notes…" oninput="saveNote('springgrove', this.value)" id="note-springgrove"></textarea>
+        </div>
+      </div>
+      <div style="padding: 0 20px 14px;">
+        <a class="tm-link" href="https://www.trademe.co.nz/a/property/residential/sale/canterbury/christchurch-city/spreydon/listing/5922348966" target="_blank">↗ View on TradeMe</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Comparison table -->
+  <p class="section-title">Side-by-side comparison</p>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>64 Rahera St<br><span style="font-weight:400;color:#aaa;font-size:0.68rem;">Spreydon</span></th>
+        <th>93 Cobham St<br><span style="font-weight:400;color:#aaa;font-size:0.68rem;">Spreydon</span></th>
+        <th>61 Redruth Ave<br><span style="font-weight:400;color:#aaa;font-size:0.68rem;">Spreydon</span></th>
+        <th>24A Riverview St<br><span style="font-weight:400;color:#aaa;font-size:0.68rem;">Beckenham</span></th>
+        <th>13 Spring Grove St<br><span style="font-weight:400;color:#aaa;font-size:0.68rem;">Spreydon</span></th>
+        <th>24 Birdwood Ave<br><span style="font-weight:400;color:#aaa;font-size:0.68rem;">Beckenham</span></th>
+        <th>2/122 Tennyson St<br><span style="font-weight:400;color:#aaa;font-size:0.68rem;">Beckenham</span></th>
+        <th>76 Huntsbury Ave<br><span style="font-weight:400;color:#aaa;font-size:0.68rem;">Huntsbury</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="row-label">CV (total)</td>
+        <td>$790,000</td>
+        <td>$780,000</td>
+        <td class="best">$690,000 ↓</td>
+        <td>$720,000</td>
+        <td>$790,000</td>
+        <td style="color:#c0392b;">No CV listed</td>
+        <td>$810,000</td>
+        <td style="color:#c0392b;">$945,000</td>
+      </tr>
+      <tr>
+        <td class="row-label">CV — Land value</td>
+        <td>$670,000</td>
+        <td>$670,000</td>
+        <td>$450,000</td>
+        <td>$360,000</td>
+        <td>$650,000</td>
+        <td style="color:#aaa;">— no CV</td>
+        <td>$415,000</td>
+        <td>$410,000</td>
+      </tr>
+      <tr>
+        <td class="row-label">CV — Improvements</td>
+        <td>$120,000</td>
+        <td>$110,000</td>
+        <td>$230,000</td>
+        <td>$360,000</td>
+        <td>$140,000</td>
+        <td style="color:#aaa;">— no CV</td>
+        <td>$395,000</td>
+        <td>$535,000</td>
+      </tr>
+      <tr>
+        <td class="row-label">Land % of CV †</td>
+        <td class="best">85%</td>
+        <td class="best">86%</td>
+        <td>65%</td>
+        <td>50%</td>
+        <td class="best">82%</td>
+        <td style="color:#aaa;">— no CV</td>
+        <td>51%</td>
+        <td class="worst">43%</td>
+      </tr>
+      <tr>
+        <td class="row-label">Sale method</td>
+        <td><span style="color:#e65100;font-weight:600;">Deadline 27 May</span></td>
+        <td><span style="color:#e65100;font-weight:600;">Deadline 28 May</span></td>
+        <td><span style="color:#1a7a40;font-weight:600;">Auction 11 Jun</span></td>
+        <td><span style="color:#1a7a40;font-weight:600;">Auction 4 Jun</span></td>
+        <td><span style="color:#e65100;font-weight:600;">Auction 28 May</span></td>
+        <td><span style="color:#e65100;font-weight:600;">Offers 27 May</span></td>
+        <td><span style="color:#1a7a40;font-weight:600;">Auction 11 Jun</span></td>
+        <td><span style="color:#6b21a8;font-weight:600;">Asking $975k</span></td>
+      </tr>
+      <tr>
+        <td class="row-label">Bedrooms</td>
+        <td>3</td>
+        <td>3</td>
+        <td>3</td>
+        <td>3</td>
+        <td>3</td>
+        <td>3</td>
+        <td>3</td>
+        <td>3</td>
+      </tr>
+      <tr>
+        <td class="row-label">Bathrooms</td>
+        <td class="best">2</td>
+        <td class="best">2</td>
+        <td>1 (+2 toilets)</td>
+        <td class="best">2 (+1 toilet)</td>
+        <td>1 (+1 toilet)</td>
+        <td>1 (+1 toilet)</td>
+        <td class="best">2</td>
+        <td class="best">2 (ensuite)</td>
+      </tr>
+      <tr>
+        <td class="row-label">House size</td>
+        <td>134 m²</td>
+        <td style="color:#999;">Not listed</td>
+        <td style="color:#999;">Not listed</td>
+        <td>100 m²</td>
+        <td>125 m²</td>
+        <td style="color:#999;">Not listed</td>
+        <td class="best">180 m² ↑</td>
+        <td>170 m²</td>
+      </tr>
+      <tr>
+        <td class="row-label">Land size</td>
+        <td>607 m²</td>
+        <td>617 m²</td>
+        <td>657 m²</td>
+        <td style="color:#999;">Cross-lease ⚠</td>
+        <td>622 m²</td>
+        <td class="worst">545 m²</td>
+        <td style="color:#999;">Not listed (2/ addr ⚠)</td>
+        <td class="best">1,342 m² ↑</td>
+      </tr>
+      <tr>
+        <td class="row-label">Parking</td>
+        <td class="best">2-car + carport</td>
+        <td>2-car garage</td>
+        <td>1-car garage</td>
+        <td>1 garage + 2 open</td>
+        <td class="best">2-car + 3 off-street</td>
+        <td>1-car garage</td>
+        <td>2-car internal garage</td>
+        <td>1 garage + 2 off-street</td>
+      </tr>
+      <tr>
+        <td class="row-label">Cashmere High zone</td>
+        <td class="cross">✗ No</td>
+        <td class="cross">✗ No</td>
+        <td class="check">✓ Yes</td>
+        <td class="check">✓ Yes</td>
+        <td class="check">✓ Yes</td>
+        <td class="check">✓ Yes</td>
+        <td class="check">✓ Yes</td>
+        <td class="check">✓ Yes</td>
+      </tr>
+      <tr>
+        <td class="row-label">Dist. to CHC Hospital</td>
+        <td>~3.5 km*</td>
+        <td>~3.5 km*</td>
+        <td class="best">~3 km*</td>
+        <td>~4.5 km*</td>
+        <td class="best">~3 km*</td>
+        <td>~4.5 km*</td>
+        <td>~4.5 km*</td>
+        <td class="worst">~7 km*</td>
+      </tr>
+      <tr>
+        <td class="row-label">Living faces north?</td>
+        <td style="color:#999;">Not stated</td>
+        <td class="check">✓ Yes — north deck confirmed</td>
+        <td style="color:#999;">Not stated</td>
+        <td style="color:#999;">Sunny outdoor area — unconfirmed</td>
+        <td style="color:#999;">Not stated</td>
+        <td style="color:#999;">Not stated</td>
+        <td class="check">✓ Yes — north-facing section confirmed</td>
+        <td style="color:#999;">Likely yes — city views face north</td>
+      </tr>
+      <tr>
+        <td class="row-label">Key feature</td>
+        <td>Renovated, studio, dual living</td>
+        <td>Spacious, 2 living, north deck</td>
+        <td>Character bungalow, solar HW, big section</td>
+        <td>Freshly renovated, premium Beckenham location</td>
+        <td>Character home, studio, granite kitchen, auto gate, fruit trees</td>
+        <td>Character charm, Beckenham Loop, polished floors, leadlights</td>
+        <td>Largest floor area, 2 baths, north-facing, Beckenham Loop, balcony</td>
+        <td>City views, huge 1,342m² section, private hilltop setting, ensuite</td>
+      </tr>
+      <tr>
+        <td class="row-label">Double glazing</td>
+        <td class="check">✓ Yes (confirmed)</td>
+        <td class="check">✓ Yes (exc. front door)</td>
+        <td class="check">✓ Yes (confirmed)</td>
+        <td style="color:#999;">Not stated</td>
+        <td class="check">✓ Yes (confirmed)</td>
+        <td class="worst">Not stated — leadlights suggest original</td>
+        <td style="color:#999;">Not stated</td>
+        <td style="color:#999;">Not stated</td>
+      </tr>
+      <tr>
+        <td class="row-label">Heating</td>
+        <td class="best">Heat pump + wood burner + DVS + heat transfer</td>
+        <td>2× heat pumps + HVS</td>
+        <td>Floor heat pump + solar HW</td>
+        <td style="color:#999;">Not stated</td>
+        <td style="color:#999;">Not stated ("excellent heating")</td>
+        <td>Open fireplace (character)</td>
+        <td>Heat pump</td>
+        <td style="color:#999;">Not stated</td>
+      </tr>
+      <tr>
+        <td class="row-label">Foundation type</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+      </tr>
+      <tr>
+        <td class="row-label">Borer condition</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+        <td style="color:#999;">— check inspection</td>
+      </tr>
+      <tr>
+        <td class="row-label">Garage size</td>
+        <td style="color:#999;">Not listed</td>
+        <td style="color:#999;">Not listed</td>
+        <td style="color:#999;">Not listed</td>
+        <td style="color:#999;">Not listed</td>
+        <td>48 m²</td>
+        <td style="color:#999;">Not listed</td>
+        <td style="color:#999;">Not listed</td>
+        <td style="color:#999;">Not listed</td>
+      </tr>
+      <tr>
+        <td class="row-label">Watch out for</td>
+        <td>Deadline very soon</td>
+        <td>Deadline very soon, no floor area</td>
+        <td>Only 1 bathroom</td>
+        <td>Cross-lease title, smallest house, furthest from hospital</td>
+        <td>Only 1 bathroom, auction very soon</td>
+        <td>$875k ask, no CV, smallest land, 1 bathroom</td>
+        <td>Highest CV ($810k), 2/ address — confirm title type &amp; land area</td>
+        <td class="worst">Most expensive ($975k), furthest from hospital (~7km), 119 days unsold</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:0.72rem;color:#aaa;margin-bottom:8px;">* Hospital distances are approximate driving estimates to Christchurch Hospital (Riccarton Ave). Verify exact routes via Google Maps.</p>
+  <p style="font-size:0.72rem;color:#aaa;margin-bottom:28px;">† CV land/improvement split sourced from CCC Rates (ratesinfoprod.ccc.govt.nz), 2026/2027 revaluation (based on Aug 2025 market). Redruth split from LIM report (May 2026, 2022-based valuation). A high land % means more of the value is in the land — generally preferable as land holds value better than buildings.</p>
+
+  <!-- Map -->
+  <p class="section-title">Map — all properties</p>
+  <div style="background:white;border-radius:12px;border:1px solid #e8e6e0;overflow:hidden;margin-bottom:8px;">
+    <div id="map-status" style="padding:14px 20px;font-size:0.78rem;color:#888;border-bottom:1px solid #f0ede8;">
+      📍 Locating addresses… (requires internet connection on first load)
+    </div>
+    <div id="map" style="height:500px;width:100%;"></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;">
+    <a href="https://www.google.com/maps/search/?api=1&query=64+Rahera+Street+Spreydon+Christchurch" target="_blank" style="font-size:0.72rem;color:#1a6ecf;text-decoration:none;background:white;border:1px solid #e0ddd8;border-radius:6px;padding:5px 10px;">↗ 64 Rahera St</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=93+Cobham+Street+Spreydon+Christchurch" target="_blank" style="font-size:0.72rem;color:#1a6ecf;text-decoration:none;background:white;border:1px solid #e0ddd8;border-radius:6px;padding:5px 10px;">↗ 93 Cobham St</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=61+Redruth+Avenue+Spreydon+Christchurch" target="_blank" style="font-size:0.72rem;color:#1a6ecf;text-decoration:none;background:white;border:1px solid #e0ddd8;border-radius:6px;padding:5px 10px;">↗ 61 Redruth Ave</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=24A+Riverview+Street+Beckenham+Christchurch" target="_blank" style="font-size:0.72rem;color:#1a6ecf;text-decoration:none;background:white;border:1px solid #e0ddd8;border-radius:6px;padding:5px 10px;">↗ 24A Riverview St</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=13+Spring+Grove+Street+Spreydon+Christchurch" target="_blank" style="font-size:0.72rem;color:#1a6ecf;text-decoration:none;background:white;border:1px solid #e0ddd8;border-radius:6px;padding:5px 10px;">↗ 13 Spring Grove St</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=24+Birdwood+Avenue+Beckenham+Christchurch" target="_blank" style="font-size:0.72rem;color:#1a6ecf;text-decoration:none;background:white;border:1px solid #e0ddd8;border-radius:6px;padding:5px 10px;">↗ 24 Birdwood Ave</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=122+Tennyson+Street+Beckenham+Christchurch" target="_blank" style="font-size:0.72rem;color:#1a6ecf;text-decoration:none;background:white;border:1px solid #e0ddd8;border-radius:6px;padding:5px 10px;">↗ 2/122 Tennyson St</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=76+Huntsbury+Avenue+Huntsbury+Christchurch" target="_blank" style="font-size:0.72rem;color:#1a6ecf;text-decoration:none;background:white;border:1px solid #e0ddd8;border-radius:6px;padding:5px 10px;">↗ 76 Huntsbury Ave</a>
+  </div>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([-43.552, 172.630], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19
+    }).addTo(map);
+
+    // Hospital pin
+    const hospitalIcon = L.divIcon({ className:'', html:'<div style="background:#e74c3c;color:white;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.3)">🏥 Hospital</div>', iconAnchor:[40,12] });
+    L.marker([-43.5341, 172.6253], {icon: hospitalIcon}).addTo(map).bindPopup('Christchurch Hospital');
+
+    function makeIcon(label, cashmere) {
+      const bg = cashmere ? '#1a9e5e' : '#6b7280';
+      return L.divIcon({ className:'', html:`<div style="background:${bg};color:white;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.3);cursor:pointer;border:2px solid rgba(255,255,255,0.4)">${label}</div>`, iconAnchor:[0,24] });
+    }
+
+    const properties = [
+      { address: '64 Rahera Street, Spreydon, Christchurch, New Zealand',        label: '64 Rahera St',      cashmere: false, info: 'CV $790k · 3b/2ba · 134m² house · 607m² land · Deadline 27 May' },
+      { address: '93 Cobham Street, Spreydon, Christchurch, New Zealand',         label: '93 Cobham St',      cashmere: false, info: 'CV $780k · 3b/2ba · 617m² land · Deadline 28 May' },
+      { address: '61 Redruth Avenue, Spreydon, Christchurch, New Zealand',        label: '61 Redruth Ave',    cashmere: true,  info: 'CV $690k · 3b/1ba · 657m² land · Auction 11 Jun ✓ Cashmere' },
+      { address: '24A Riverview Street, Beckenham, Christchurch, New Zealand',    label: '24A Riverview St',  cashmere: true,  info: 'CV $720k · 3b/2ba · 100m² house · Cross-lease · Auction 4 Jun ✓ Cashmere' },
+      { address: '13 Spring Grove Street, Spreydon, Christchurch, New Zealand',   label: '13 Spring Grove',   cashmere: true,  info: 'CV $790k · 3b/1ba · 125m² house · 622m² land · 48m² garage · Auction 28 May ✓ Cashmere' },
+      { address: '24 Birdwood Avenue, Beckenham, Christchurch, New Zealand',      label: '24 Birdwood Ave',   cashmere: true,  info: '$875k ask · 3b/1ba · 545m² land · Offers 27 May ✓ Cashmere' },
+      { address: '122 Tennyson Street, Beckenham, Christchurch, New Zealand',     label: '2/122 Tennyson St', cashmere: true,  info: 'CV $810k · 3b/2ba · 180m² house · Auction 11 Jun ✓ Cashmere' },
+      { address: '76 Huntsbury Avenue, Huntsbury, Christchurch, New Zealand',      label: '76 Huntsbury Ave',  cashmere: true,  info: 'CV $945k · 3b/2ba · 170m² house · 1,342m² land · Asking $975k ✓ Cashmere' },
+    ];
+
+    async function geocodeAndPin(prop) {
+      const cacheKey = 'geo_' + prop.address;
+      let latlng = null;
+
+      // Check localStorage cache first
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        latlng = JSON.parse(cached);
+      } else {
+        try {
+          const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(prop.address);
+          const resp = await fetch(url, { headers: { 'Accept-Language': 'en' } });
+          const data = await resp.json();
+          if (data && data[0]) {
+            latlng = [parseFloat(data[0].lat), parseFloat(data[0].lon)];
+            localStorage.setItem(cacheKey, JSON.stringify(latlng));
+          }
+        } catch(e) { /* offline or blocked */ }
+      }
+
+      if (latlng) {
+        L.marker(latlng, { icon: makeIcon(prop.label, prop.cashmere) })
+          .addTo(map)
+          .bindPopup(`<strong>${prop.label}</strong><br><span style="font-size:12px">${prop.info}</span>`);
+      }
+      return latlng;
+    }
+
+    async function loadAllPins() {
+      const statusEl = document.getElementById('map-status');
+      let loaded = 0;
+      const promises = properties.map(p => geocodeAndPin(p).then(r => { if(r) loaded++; }));
+      await Promise.all(promises);
+      if (loaded > 0) {
+        statusEl.textContent = `📍 ${loaded} of ${properties.length} properties located · Green = Cashmere zone · Grey = not in zone`;
+      } else {
+        statusEl.textContent = '⚠️ Could not locate addresses — open the file in a browser with internet access to load pins';
+      }
+    }
+
+    loadAllPins();
+  </script>
+
+</div>
+
+<div class="footer">
+  <p>Hugh & Kelly's house shortlist · Data sourced from TradeMe May 2026 · <a href="https://www.trademe.co.nz/a/property" target="_blank">trademe.co.nz</a></p>
+</div>
+
+<script>
+  // ── Notes ──────────────────────────────────────────────
+  const noteKeys = ['rahera', 'cobham', 'redruth', 'riverview', 'springgrove', 'birdwood', 'tennyson', 'huntsbury'];
+  noteKeys.forEach(k => {
+    const saved = localStorage.getItem('note_' + k);
+    if (saved && document.getElementById('note-' + k)) {
+      document.getElementById('note-' + k).value = saved;
+    }
+  });
+  function saveNote(key, value) {
+    localStorage.setItem('note_' + key, value);
+  }
+
+  // ── Photo caching ──────────────────────────────────────
+  // Map of img element alt text → TradeMe CDN URL
+  const photoMap = {
+    '64 Rahera Street':    'https://trademe.tmcdn.co.nz/photoserver/full/2305722017.jpg',
+    '93 Cobham Street':    'https://trademe.tmcdn.co.nz/photoserver/full/2306286185.jpg',
+    '61 Redruth Avenue':   'https://trademe.tmcdn.co.nz/photoserver/full/2306879661.jpg',
+    '24A Riverview Street':'https://trademe.tmcdn.co.nz/photoserver/full/2306086103.jpg',
+    '13 Spring Grove Street':'https://trademe.tmcdn.co.nz/photoserver/full/2304804128.jpg',
+    '24 Birdwood Avenue':  'https://trademe.tmcdn.co.nz/photoserver/full/2303189964.jpg',
+    '2/122 Tennyson Street':'https://trademe.tmcdn.co.nz/photoserver/full/2307111988.jpg',
+    '76 Huntsbury Avenue':  'https://trademe.tmcdn.co.nz/photoserver/full/2282092168.jpg',
+  };
+
+  async function loadPhotos() {
+    const imgs = document.querySelectorAll('img.card-photo');
+    for (const img of imgs) {
+      const alt = img.alt;
+      const cacheKey = 'photo_' + alt.replace(/\s+/g, '_');
+
+      // Use cached data URL if available
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        img.src = cached;
+        img.style.display = 'block';
+        continue;
+      }
+
+      const url = photoMap[alt];
+      if (!url) continue;
+
+      try {
+        const resp = await fetch(url, { referrerPolicy: 'no-referrer' });
+        if (!resp.ok) throw new Error(resp.status);
+        const blob = await resp.blob();
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          try { localStorage.setItem(cacheKey, dataUrl); } catch(e) { /* storage full */ }
+          img.src = dataUrl;
+          img.style.display = 'block';
+        };
+        reader.readAsDataURL(blob);
+      } catch (e) {
+        // If fetch fails (e.g. CORS), fall back to direct src — may still work
+        img.src = url;
+        img.style.display = 'block';
+      }
+    }
+  }
+
+  // Hide photos initially to avoid broken-image icons, then load
+  document.querySelectorAll('img.card-photo').forEach(img => img.style.display = 'none');
+  loadPhotos();
+</script>
+
+</body>
+</html>
